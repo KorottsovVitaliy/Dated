@@ -8,127 +8,145 @@
 
 <style>
 
-*{
-    box-sizing:border-box;
+* {
+    box-sizing: border-box;
 }
 
-body{
-    margin:0;
-    min-height:100vh;
-    font-family:Arial, sans-serif;
-    background:linear-gradient(135deg,#111827,#374151);
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    color:#fff;
-    overflow:hidden;
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #111827, #374151);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    overflow: hidden;
 }
 
-.card{
-    width:90%;
-    max-width:430px;
-    background:rgba(255,255,255,0.1);
-    backdrop-filter:blur(15px);
-    border:1px solid rgba(255,255,255,0.15);
-    border-radius:25px;
-    padding:35px 25px;
-    text-align:center;
-    box-shadow:0 20px 60px rgba(0,0,0,.4);
+.card {
+    width: 90%;
+    max-width: 430px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 25px;
+    padding: 30px 25px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,.4);
+    position: relative;
+    z-index: 2;
 }
 
-.icon{
-    font-size:55px;
-    margin-bottom:15px;
+.gif {
+    width: 190px;
+    height: 125px;
+    object-fit: cover;
+    border-radius: 16px;
+    margin: 0 auto 18px;
+    display: block;
 }
 
-h1{
-    font-size:28px;
-    margin:10px 0 20px;
+h1 {
+    font-size: 28px;
+    margin: 10px 0 20px;
 }
 
-p{
-    font-size:18px;
-    line-height:1.5;
-    color:#e5e7eb;
+p {
+    font-size: 18px;
+    line-height: 1.5;
+    color: #e5e7eb;
 }
 
-.buttons{
-    height:120px;
-    position:relative;
-    margin-top:25px;
+.buttons {
+    height: 120px;
+    position: relative;
+    margin-top: 25px;
 }
 
-button{
-    border:none;
-    border-radius:12px;
-    padding:14px 25px;
-    font-size:17px;
-    font-weight:bold;
-    cursor:pointer;
+button {
+    border: none;
+    border-radius: 12px;
+    padding: 14px 25px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
 }
 
-#yes{
-    background:#fff;
-    color:#111827;
-    position:absolute;
-    left:25%;
-    top:20px;
+#yes {
+    background: #fff;
+    color: #111827;
+    position: absolute;
+    left: 25%;
+    top: 20px;
 }
 
-#no{
-    background:#4b5563;
-    color:#fff;
-    position:absolute;
-    left:55%;
-    top:20px;
-    transition:all .15s ease;
+#no {
+    background: #4b5563;
+    color: #fff;
+    position: absolute;
+    left: 55%;
+    top: 20px;
+    transition: all .15s ease;
 }
 
-.date{
-    margin:25px 0;
-    padding:18px;
-    background:rgba(255,255,255,.08);
-    border-radius:15px;
+.message {
+    height: 25px;
+    margin-top: 5px;
+    font-size: 15px;
+    color: #d1d5db;
 }
 
-.date div{
-    margin:8px 0;
-    font-size:18px;
+.date {
+    margin: 25px 0;
+    padding: 18px;
+    background: rgba(255,255,255,.08);
+    border-radius: 15px;
 }
 
-.date strong{
-    font-size:21px;
+.date div {
+    margin: 9px 0;
+    font-size: 18px;
 }
 
-.hidden{
-    display:none;
+.date strong {
+    font-size: 21px;
 }
 
-.success-icon{
-    font-size:65px;
-    margin-bottom:10px;
+.plan {
+    margin-top: 20px;
+    text-align: left;
+    background: rgba(255,255,255,.08);
+    border-radius: 15px;
+    padding: 16px;
 }
 
-.small{
-    font-size:14px;
-    color:#9ca3af;
-    margin-top:20px;
+.plan div {
+    margin: 9px 0;
 }
 
-.confetti{
-    position:absolute;
-    top:-30px;
-    font-size:22px;
-    animation:fall 4s linear forwards;
+.hidden {
+    display: none;
 }
 
-@keyframes fall{
+.small {
+    font-size: 14px;
+    color: #9ca3af;
+    margin-top: 20px;
+}
 
-    to{
-        transform:translateY(110vh) rotate(500deg);
-        opacity:0;
+.confetti {
+    position: absolute;
+    top: -30px;
+    font-size: 22px;
+    animation: fall 4s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(500deg);
+        opacity: 0;
     }
-
 }
 
 </style>
@@ -141,7 +159,13 @@ button{
 
 <div class="card" id="invite">
 
-    <div class="icon">🎬</div>
+    <!-- GIF: Awkward Wait What -->
+
+    <img
+        class="gif"
+        src="https://media4.giphy.com/media/MFYewrNPPkUzUUKVXa/giphy.gif"
+        alt="GIF"
+    >
 
     <h1>
         Дарья, пойдёте ли вы со мной на «Одиссею»?
@@ -164,6 +188,8 @@ button{
 
     </div>
 
+    <div class="message" id="message"></div>
+
     <div class="small">
         Решение желательно принять обдуманно.
     </div>
@@ -171,17 +197,20 @@ button{
 </div>
 
 
-
 <!-- ВТОРОЙ ЭКРАН -->
 
 <div class="card hidden" id="success">
 
-    <div class="success-icon">
-        😏
-    </div>
+    <!-- GIF: Funny Reaction Happy Dance -->
+
+    <img
+        class="gif"
+        src="https://media.giphy.com/media/41OcgTNj1deTwIk23O/giphy.gif"
+        alt="GIF"
+    >
 
     <h1>
-        Так и знал, что вы согласитесь
+        Отличный выбор. У вас явно хороший вкус 😏
     </h1>
 
     <p>
@@ -204,9 +233,15 @@ button{
 
     </div>
 
-    <p>
-        Осталось только встретиться у кинотеатра.
-    </p>
+    <div class="plan">
+
+        <div>🎬 Фильм</div>
+
+        <div>🍿 Попкорн</div>
+
+        <div>🗣️ Немного разговоров</div>
+
+    </div>
 
     <div class="small">
         До встречи, Дарья.
@@ -215,15 +250,23 @@ button{
 </div>
 
 
-
 <script>
-
-
-/* УБЕГАЮЩАЯ КНОПКА */
 
 const noButton = document.getElementById("no");
 
-function moveButton(){
+const messages = [
+    "Вы уверены?",
+    "Хмм… попробуйте ещё раз",
+    "Кнопка не согласна 😄",
+    "Так просто не получится",
+    "Я вижу, вы передумали",
+    "Последний шанс"
+];
+
+let messageIndex = 0;
+
+
+function moveButton() {
 
     const width = window.innerWidth;
     const height = window.innerHeight;
@@ -231,18 +274,24 @@ function moveButton(){
     const buttonWidth = noButton.offsetWidth;
     const buttonHeight = noButton.offsetHeight;
 
-    const x = Math.random() * (width - buttonWidth - 20) + 10;
-    const y = Math.random() * (height - buttonHeight - 20) + 10;
+    const x =
+        Math.random() *
+        (width - buttonWidth - 30) + 15;
+
+    const y =
+        Math.random() *
+        (height - buttonHeight - 30) + 15;
 
     noButton.style.position = "fixed";
-
     noButton.style.left = x + "px";
     noButton.style.top = y + "px";
 
+    document.getElementById("message").innerText =
+        messages[messageIndex % messages.length];
+
+    messageIndex++;
 }
 
-
-/* Компьютер */
 
 noButton.addEventListener(
     "mouseenter",
@@ -250,11 +299,9 @@ noButton.addEventListener(
 );
 
 
-/* Телефон */
-
 noButton.addEventListener(
     "touchstart",
-    function(e){
+    function(e) {
 
         e.preventDefault();
 
@@ -264,12 +311,9 @@ noButton.addEventListener(
 );
 
 
-
-/* КНОПКА ДА */
-
 document.getElementById("yes").addEventListener(
     "click",
-    function(){
+    function() {
 
         document.getElementById("invite")
             .classList.add("hidden");
@@ -283,49 +327,14 @@ document.getElementById("yes").addEventListener(
 );
 
 
+function createConfetti() {
 
-/* КОНФЕТТИ */
+    const symbols = [
+        "🎬",
+        "🍿",
+        "⭐",
+        "🎉",
+        "✨"
+    ];
 
-function createConfetti(){
-
-    const symbols = ["🎬","🍿","⭐","🎉","✨"];
-
-    for(let i = 0; i < 45; i++){
-
-        setTimeout(function(){
-
-            const element =
-                document.createElement("div");
-
-            element.className = "confetti";
-
-            element.innerHTML =
-                symbols[
-                    Math.floor(
-                        Math.random() * symbols.length
-                    )
-                ];
-
-            element.style.left =
-                Math.random() * 100 + "vw";
-
-            element.style.animationDuration =
-                (3 + Math.random() * 3) + "s";
-
-            document.body.appendChild(element);
-
-            setTimeout(
-                () => element.remove(),
-                6000
-            );
-
-        }, i * 60);
-
-    }
-
-}
-
-</script>
-
-</body>
-</html>
+    for (let i = 0; i <
