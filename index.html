@@ -2,195 +2,331 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Для Дарьи ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Приглашение для Дарьи</title>
 
 <style>
-*{box-sizing:border-box}
+
+*{
+    box-sizing:border-box;
+}
 
 body{
- margin:0;
- min-height:100vh;
- display:flex;
- align-items:center;
- justify-content:center;
- overflow:hidden;
- font-family:Arial,sans-serif;
- background:linear-gradient(135deg,#ffd6e5,#fff7fa);
- color:#38232c;
+    margin:0;
+    min-height:100vh;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#111827,#374151);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:#fff;
+    overflow:hidden;
 }
 
 .card{
- width:90%;
- max-width:420px;
- padding:35px 25px;
- text-align:center;
- background:#ffffffdd;
- border-radius:30px;
- box-shadow:0 20px 60px #9d416033;
- position:relative;
- z-index:2;
+    width:90%;
+    max-width:430px;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,0.15);
+    border-radius:25px;
+    padding:35px 25px;
+    text-align:center;
+    box-shadow:0 20px 60px rgba(0,0,0,.4);
 }
 
-.heart{
- font-size:60px;
- animation:float 2s infinite ease-in-out;
+.icon{
+    font-size:55px;
+    margin-bottom:15px;
 }
 
 h1{
- font-size:30px;
- margin:15px 0;
+    font-size:28px;
+    margin:10px 0 20px;
 }
 
 p{
- font-size:18px;
- line-height:1.5;
+    font-size:18px;
+    line-height:1.5;
+    color:#e5e7eb;
 }
 
 .buttons{
- height:100px;
- position:relative;
- margin-top:25px;
+    height:120px;
+    position:relative;
+    margin-top:25px;
 }
 
 button{
- border:0;
- border-radius:30px;
- padding:15px 27px;
- font-size:17px;
- font-weight:bold;
- cursor:pointer;
+    border:none;
+    border-radius:12px;
+    padding:14px 25px;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
 }
 
 #yes{
- background:#ff4d82;
- color:white;
- position:absolute;
- left:30%;
+    background:#fff;
+    color:#111827;
+    position:absolute;
+    left:25%;
+    top:20px;
 }
 
 #no{
- background:white;
- color:#777;
- position:absolute;
- left:55%;
- transition:.15s;
+    background:#4b5563;
+    color:#fff;
+    position:absolute;
+    left:55%;
+    top:20px;
+    transition:all .15s ease;
+}
+
+.date{
+    margin:25px 0;
+    padding:18px;
+    background:rgba(255,255,255,.08);
+    border-radius:15px;
+}
+
+.date div{
+    margin:8px 0;
+    font-size:18px;
+}
+
+.date strong{
+    font-size:21px;
 }
 
 .hidden{
- display:none;
+    display:none;
 }
 
-.success{
- font-size:60px;
+.success-icon{
+    font-size:65px;
+    margin-bottom:10px;
 }
 
-@keyframes float{
- 50%{transform:translateY(-10px)}
+.small{
+    font-size:14px;
+    color:#9ca3af;
+    margin-top:20px;
 }
 
-.flying{
- position:absolute;
- bottom:-30px;
- animation:fly 5s linear forwards;
- font-size:24px;
+.confetti{
+    position:absolute;
+    top:-30px;
+    font-size:22px;
+    animation:fall 4s linear forwards;
 }
 
-@keyframes fly{
- to{
-  transform:translateY(-110vh) rotate(360deg);
-  opacity:0;
- }
+@keyframes fall{
+
+    to{
+        transform:translateY(110vh) rotate(500deg);
+        opacity:0;
+    }
+
 }
+
 </style>
 </head>
 
 <body>
 
+
+<!-- ПЕРВЫЙ ЭКРАН -->
+
 <div class="card" id="invite">
 
-<div class="heart">💌</div>
+    <div class="icon">🎬</div>
 
-<h1>Дарья, у меня к тебе предложение ❤️</h1>
+    <h1>
+        Дарья, пойдёте ли вы со мной на «Одиссею»?
+    </h1>
 
-<p>
-Давай устроим небольшое свидание:
-погуляем, посмеёмся, куда-нибудь вкусно зайдём
-и просто хорошо проведём время.
-</p>
+    <p>
+        Есть предложение провести вечер
+        в хорошей компании и заодно проверить,
+        действительно ли фильм стоит всех этих разговоров.
+    </p>
 
-<p><b>Пойдёшь со мной? 😏</b></p>
+    <div class="buttons">
 
-<div class="buttons">
-<button id="yes">Да 😍</button>
-<button id="no">Нет 🙈</button>
+        <button id="yes">
+            Пойти
+        </button>
+
+        <button id="no">
+            Отказаться
+        </button>
+
+    </div>
+
+    <div class="small">
+        Решение желательно принять обдуманно.
+    </div>
+
 </div>
 
-</div>
 
+
+<!-- ВТОРОЙ ЭКРАН -->
 
 <div class="card hidden" id="success">
 
-<div class="success">🥰</div>
+    <div class="success-icon">
+        😏
+    </div>
 
-<h1>Я так и знал! ❤️</h1>
+    <h1>
+        Так и знал, что вы согласитесь
+    </h1>
 
-<p>
-Тогда свидание официально назначено.
-</p>
+    <p>
+        Тогда договорились.
+    </p>
 
-<p>
-Осталось только выбрать день и место 😉
-</p>
+    <div class="date">
+
+        <div>
+            📅 <strong>21 августа 2026</strong>
+        </div>
+
+        <div>
+            🕘 <strong>21:00</strong>
+        </div>
+
+        <div>
+            🎬 <strong>Kinoplex</strong>
+        </div>
+
+    </div>
+
+    <p>
+        Осталось только встретиться у кинотеатра.
+    </p>
+
+    <div class="small">
+        До встречи, Дарья.
+    </div>
 
 </div>
+
 
 
 <script>
 
-const no=document.getElementById("no");
 
-function escapeButton(){
+/* УБЕГАЮЩАЯ КНОПКА */
 
- let x=Math.random()*220;
- let y=Math.random()*60;
+const noButton = document.getElementById("no");
 
- no.style.left=x+"px";
- no.style.top=y+"px";
+function moveButton(){
+
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+
+    const buttonWidth = noButton.offsetWidth;
+    const buttonHeight = noButton.offsetHeight;
+
+    const x = Math.random() * (width - buttonWidth - 20) + 10;
+    const y = Math.random() * (height - buttonHeight - 20) + 10;
+
+    noButton.style.position = "fixed";
+
+    noButton.style.left = x + "px";
+    noButton.style.top = y + "px";
 
 }
 
-no.addEventListener("mouseover",escapeButton);
-no.addEventListener("touchstart",escapeButton);
 
-document.getElementById("yes").onclick=function(){
+/* Компьютер */
 
- document.getElementById("invite").classList.add("hidden");
- document.getElementById("success").classList.remove("hidden");
+noButton.addEventListener(
+    "mouseenter",
+    moveButton
+);
 
- for(let i=0;i<40;i++){
 
-  setTimeout(()=>{
+/* Телефон */
 
-   let h=document.createElement("div");
+noButton.addEventListener(
+    "touchstart",
+    function(e){
 
-   h.className="flying";
-   h.innerHTML=["❤️","💕","💗","✨"][Math.floor(Math.random()*4)];
+        e.preventDefault();
 
-   h.style.left=Math.random()*100+"vw";
-   h.style.animationDuration=(3+Math.random()*3)+"s";
+        moveButton();
 
-   document.body.appendChild(h);
+    }
+);
 
-   setTimeout(()=>h.remove(),6000);
 
-  },i*80);
 
- }
+/* КНОПКА ДА */
 
-};
+document.getElementById("yes").addEventListener(
+    "click",
+    function(){
+
+        document.getElementById("invite")
+            .classList.add("hidden");
+
+        document.getElementById("success")
+            .classList.remove("hidden");
+
+        createConfetti();
+
+    }
+);
+
+
+
+/* КОНФЕТТИ */
+
+function createConfetti(){
+
+    const symbols = ["🎬","🍿","⭐","🎉","✨"];
+
+    for(let i = 0; i < 45; i++){
+
+        setTimeout(function(){
+
+            const element =
+                document.createElement("div");
+
+            element.className = "confetti";
+
+            element.innerHTML =
+                symbols[
+                    Math.floor(
+                        Math.random() * symbols.length
+                    )
+                ];
+
+            element.style.left =
+                Math.random() * 100 + "vw";
+
+            element.style.animationDuration =
+                (3 + Math.random() * 3) + "s";
+
+            document.body.appendChild(element);
+
+            setTimeout(
+                () => element.remove(),
+                6000
+            );
+
+        }, i * 60);
+
+    }
+
+}
 
 </script>
 
 </body>
-  </html>
+</html>
