@@ -4,121 +4,197 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Приглашение для Дарьи</title>
+<title>Для Дарьи</title>
 
 <style>
 
 * {
     box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
 }
 
 body {
     margin: 0;
     min-height: 100vh;
     font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #111827, #374151);
+
+    background:
+        radial-gradient(circle at 20% 20%, #374151 0%, transparent 35%),
+        radial-gradient(circle at 80% 80%, #1f2937 0%, transparent 40%),
+        #0f172a;
+
     display: flex;
-    justify-content: center;
     align-items: center;
-    color: #fff;
+    justify-content: center;
+
+    color: white;
     overflow: hidden;
 }
 
 .card {
-    width: 90%;
+    width: calc(100% - 30px);
     max-width: 430px;
-    background: rgba(255,255,255,0.1);
-    backdrop-filter: blur(15px);
-    border: 1px solid rgba(255,255,255,0.15);
+
+    padding: 28px 22px;
+
+    background: rgba(255,255,255,0.10);
+
+    border: 1px solid rgba(255,255,255,0.18);
+
     border-radius: 25px;
-    padding: 30px 25px;
+
+    box-shadow:
+        0 25px 70px rgba(0,0,0,.5);
+
     text-align: center;
-    box-shadow: 0 20px 60px rgba(0,0,0,.4);
+
     position: relative;
-    z-index: 2;
+
+    z-index: 10;
 }
 
-.gif {
+.visual {
     width: 190px;
-    height: 125px;
-    object-fit: cover;
-    border-radius: 16px;
+    height: 120px;
+
     margin: 0 auto 18px;
-    display: block;
+
+    border-radius: 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 70px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #374151,
+            #111827
+        );
+
+    box-shadow:
+        inset 0 0 30px rgba(255,255,255,.08);
 }
 
 h1 {
-    font-size: 28px;
-    margin: 10px 0 20px;
+    font-size: 27px;
+    line-height: 1.25;
+
+    margin: 10px 0 18px;
 }
 
 p {
-    font-size: 18px;
-    line-height: 1.5;
+    font-size: 17px;
+    line-height: 1.55;
+
     color: #e5e7eb;
+
+    margin: 10px 0;
 }
 
 .buttons {
-    height: 120px;
+    height: 110px;
+
     position: relative;
+
     margin-top: 25px;
+
+    z-index: 100;
 }
 
 button {
-    border: none;
-    border-radius: 12px;
+    border: 0;
+
     padding: 14px 25px;
+
+    border-radius: 12px;
+
     font-size: 17px;
     font-weight: bold;
+
     cursor: pointer;
+
+    touch-action: manipulation;
+
+    user-select: none;
+
+    -webkit-user-select: none;
+
+    position: absolute;
+
+    z-index: 200;
 }
 
 #yes {
-    background: #fff;
+    background: white;
+
     color: #111827;
-    position: absolute;
-    left: 25%;
+
+    left: 22%;
+
     top: 20px;
 }
 
 #no {
     background: #4b5563;
-    color: #fff;
-    position: absolute;
-    left: 55%;
+
+    color: white;
+
+    left: 57%;
+
     top: 20px;
-    transition: all .15s ease;
 }
 
 .message {
-    height: 25px;
-    margin-top: 5px;
+    min-height: 24px;
+
     font-size: 15px;
+
     color: #d1d5db;
+
+    margin-top: 5px;
+}
+
+.small {
+    margin-top: 15px;
+
+    font-size: 13px;
+
+    color: #9ca3af;
 }
 
 .date {
-    margin: 25px 0;
+    margin: 22px 0;
+
     padding: 18px;
+
+    border-radius: 16px;
+
     background: rgba(255,255,255,.08);
-    border-radius: 15px;
 }
 
 .date div {
     margin: 9px 0;
+
     font-size: 18px;
 }
 
 .date strong {
-    font-size: 21px;
+    font-size: 20px;
 }
 
 .plan {
-    margin-top: 20px;
-    text-align: left;
-    background: rgba(255,255,255,.08);
-    border-radius: 15px;
+    margin-top: 18px;
+
     padding: 16px;
+
+    border-radius: 16px;
+
+    background: rgba(255,255,255,.08);
+
+    text-align: left;
 }
 
 .plan div {
@@ -126,46 +202,58 @@ button {
 }
 
 .hidden {
-    display: none;
-}
-
-.small {
-    font-size: 14px;
-    color: #9ca3af;
-    margin-top: 20px;
+    display: none !important;
 }
 
 .confetti {
-    position: absolute;
+    position: fixed;
+
     top: -30px;
+
+    z-index: 500;
+
     font-size: 22px;
+
+    pointer-events: none;
+
     animation: fall 4s linear forwards;
 }
 
 @keyframes fall {
-    to {
-        transform: translateY(110vh) rotate(500deg);
+
+    0% {
+        transform:
+            translateY(0)
+            rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform:
+            translateY(110vh)
+            rotate(600deg);
         opacity: 0;
     }
+
 }
 
 </style>
+
 </head>
+
 
 <body>
 
 
+<!-- ===================== -->
 <!-- ПЕРВЫЙ ЭКРАН -->
+<!-- ===================== -->
 
 <div class="card" id="invite">
 
-    <!-- GIF: Awkward Wait What -->
-
-    <img
-        class="gif"
-        src="https://media4.giphy.com/media/MFYewrNPPkUzUUKVXa/giphy.gif"
-        alt="GIF"
-    >
+    <div class="visual">
+        🎬
+    </div>
 
     <h1>
         Дарья, пойдёте ли вы со мной на «Одиссею»?
@@ -176,19 +264,25 @@ button {
         Поэтому предлагаю вам составить мне компанию.
     </p>
 
+
     <div class="buttons">
 
-        <button id="yes">
+        <button id="yes" type="button">
             Пойти
         </button>
 
-        <button id="no">
+        <button id="no" type="button">
             Отказаться
         </button>
 
     </div>
 
-    <div class="message" id="message"></div>
+
+    <div
+        class="message"
+        id="message">
+    </div>
+
 
     <div class="small">
         Решение желательно принять обдуманно.
@@ -197,51 +291,73 @@ button {
 </div>
 
 
+
+<!-- ===================== -->
 <!-- ВТОРОЙ ЭКРАН -->
+<!-- ===================== -->
 
-<div class="card hidden" id="success">
+<div
+    class="card hidden"
+    id="success"
+>
 
-    <!-- GIF: Funny Reaction Happy Dance -->
+    <div class="visual">
+        🍿
+    </div>
 
-    <img
-        class="gif"
-        src="https://media.giphy.com/media/41OcgTNj1deTwIk23O/giphy.gif"
-        alt="GIF"
-    >
 
     <h1>
         Отличный выбор. У вас явно хороший вкус 😏
     </h1>
 
+
     <p>
         Тогда договорились.
     </p>
 
+
     <div class="date">
 
         <div>
-            📅 <strong>21 августа 2026</strong>
+            📅
+            <strong>
+                21 августа 2026
+            </strong>
         </div>
 
         <div>
-            🕘 <strong>21:00</strong>
+            🕘
+            <strong>
+                21:00
+            </strong>
         </div>
 
         <div>
-            🎬 <strong>Kinoplex</strong>
+            🎬
+            <strong>
+                Kinoplex
+            </strong>
         </div>
 
     </div>
+
 
     <div class="plan">
 
-        <div>🎬 Фильм</div>
+        <div>
+            🎬 Фильм
+        </div>
 
-        <div>🍿 Попкорн</div>
+        <div>
+            🍿 Попкорн
+        </div>
 
-        <div>🗣️ Немного разговоров</div>
+        <div>
+            🗣️ Немного разговоров
+        </div>
 
     </div>
+
 
     <div class="small">
         До встречи, Дарья.
@@ -250,91 +366,245 @@ button {
 </div>
 
 
+
 <script>
 
-const noButton = document.getElementById("no");
+
+/* ================================= */
+/* КНОПКА "ПОЙТИ" */
+/* ================================= */
+
+const yesButton =
+    document.getElementById("yes");
+
+const invite =
+    document.getElementById("invite");
+
+const success =
+    document.getElementById("success");
+
+
+function acceptDate(event) {
+
+    if (event) {
+        event.preventDefault();
+    }
+
+    invite.classList.add("hidden");
+
+    success.classList.remove("hidden");
+
+    createConfetti();
+
+}
+
+
+/*
+   pointerdown работает и на телефоне,
+   и мышкой
+*/
+
+yesButton.addEventListener(
+    "pointerdown",
+    acceptDate
+);
+
+
+
+/* ================================= */
+/* КНОПКА "ОТКАЗАТЬСЯ" */
+/* ================================= */
+
+const noButton =
+    document.getElementById("no");
+
+const message =
+    document.getElementById("message");
+
 
 const messages = [
+
     "Вы уверены?",
+
     "Хмм… попробуйте ещё раз",
+
     "Кнопка не согласна 😄",
+
     "Так просто не получится",
+
     "Я вижу, вы передумали",
+
     "Последний шанс"
+
 ];
+
 
 let messageIndex = 0;
 
 
-function moveButton() {
+function moveNoButton(event) {
 
-    const width = window.innerWidth;
-    const height = window.innerHeight;
+    if (event) {
+        event.preventDefault();
+    }
 
-    const buttonWidth = noButton.offsetWidth;
-    const buttonHeight = noButton.offsetHeight;
+
+    const buttonWidth =
+        noButton.offsetWidth;
+
+    const buttonHeight =
+        noButton.offsetHeight;
+
+
+    const maxX =
+        window.innerWidth -
+        buttonWidth -
+        20;
+
+
+    const maxY =
+        window.innerHeight -
+        buttonHeight -
+        20;
+
 
     const x =
-        Math.random() *
-        (width - buttonWidth - 30) + 15;
+        Math.max(
+            10,
+            Math.random() * maxX
+        );
+
 
     const y =
-        Math.random() *
-        (height - buttonHeight - 30) + 15;
+        Math.max(
+            10,
+            Math.random() * maxY
+        );
 
-    noButton.style.position = "fixed";
-    noButton.style.left = x + "px";
-    noButton.style.top = y + "px";
 
-    document.getElementById("message").innerText =
-        messages[messageIndex % messages.length];
+    noButton.style.position =
+        "fixed";
+
+
+    noButton.style.left =
+        x + "px";
+
+
+    noButton.style.top =
+        y + "px";
+
+
+    message.innerText =
+        messages[
+            messageIndex %
+            messages.length
+        ];
+
 
     messageIndex++;
+
 }
 
 
+/* Телефон */
+
+noButton.addEventListener(
+    "pointerdown",
+    moveNoButton
+);
+
+
+/* Компьютер */
+
 noButton.addEventListener(
     "mouseenter",
-    moveButton
+    moveNoButton
 );
 
 
-noButton.addEventListener(
-    "touchstart",
-    function(e) {
 
-        e.preventDefault();
-
-        moveButton();
-
-    }
-);
-
-
-document.getElementById("yes").addEventListener(
-    "click",
-    function() {
-
-        document.getElementById("invite")
-            .classList.add("hidden");
-
-        document.getElementById("success")
-            .classList.remove("hidden");
-
-        createConfetti();
-
-    }
-);
-
+/* ================================= */
+/* КОНФЕТТИ */
+/* ================================= */
 
 function createConfetti() {
 
     const symbols = [
+
         "🎬",
         "🍿",
         "⭐",
         "🎉",
         "✨"
+
     ];
 
-    for (let i = 0; i <
+
+    for (
+        let i = 0;
+        i < 50;
+        i++
+    ) {
+
+        setTimeout(
+            function() {
+
+                const item =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                item.className =
+                    "confetti";
+
+
+                item.innerText =
+                    symbols[
+                        Math.floor(
+                            Math.random() *
+                            symbols.length
+                        )
+                    ];
+
+
+                item.style.left =
+                    Math.random() *
+                    100 +
+                    "vw";
+
+
+                item.style.animationDuration =
+                    (
+                        3 +
+                        Math.random() * 3
+                    ) +
+                    "s";
+
+
+                document.body.appendChild(
+                    item
+                );
+
+
+                setTimeout(
+                    function() {
+                        item.remove();
+                    },
+                    6500
+                );
+
+
+            },
+            i * 60
+        );
+
+    }
+
+}
+
+</script>
+
+
+</body>
+    </html>
